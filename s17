@@ -1,0 +1,70 @@
+Slip 17 – Machine Learning Practical
+
+Q1: Implement K-Means algorithm on a Diabetes dataset
+
+import pandas as pd
+from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+import matplotlib.pyplot as plt
+
+columns = ["Pregnancies", "Glucose", "BloodPressure",
+           "SkinThickness", "Insulin", "BMI",
+           "DiabetesPedigree", "Age", "Outcome"]
+
+df = pd.read_csv("diabetes.csv", names=columns)
+
+X = df.drop("Outcome", axis=1)
+
+scaler = StandardScaler()
+X = scaler.fit_transform(X)
+
+kmeans = KMeans(n_clusters=2, random_state=42, n_init=10)
+df["Cluster"] = kmeans.fit_predict(X)
+
+print(df[["Glucose", "BMI", "Age", "Cluster"]].head())
+
+plt.scatter(df["Glucose"], df["BMI"], c=df["Cluster"])
+plt.xlabel("Glucose")
+plt.ylabel("BMI")
+plt.title("Diabetes K-Means Clustering")
+plt.show()
+
+Q2. Polynomial Linear Regression – Salary Positions
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.metrics import r2_score
+
+df = pd.read_csv("Salary_positions.csv")
+
+X = df[["Level"]]
+y = df["Salary"]
+
+linear = LinearRegression()
+linear.fit(X, y)
+linear_score = r2_score(y, linear.predict(X))
+
+poly = PolynomialFeatures(degree=2)
+X_poly = poly.fit_transform(X)
+
+model = LinearRegression()
+model.fit(X_poly, y)
+poly_score = r2_score(y, model.predict(X_poly))
+
+print("Linear R2 Score:", linear_score)
+print("Polynomial R2 Score:", poly_score)
+
+levels = pd.DataFrame({"Level": [11, 12]})
+predictions = model.predict(poly.transform(levels))
+
+print("Salary at Level 11:", predictions[0])
+print("Salary at Level 12:", predictions[1])
+
+plt.scatter(X, y, color="red")
+plt.plot(X, model.predict(X_poly), color="blue")
+plt.xlabel("Level")
+plt.ylabel("Salary")
+plt.title("Polynomial Regression")
+plt.show()
