@@ -1,0 +1,36 @@
+Slip 10 – Machine Learning Practical
+
+Q1. Implement Principal Component Analysis (PCA) using the Iris dataset.
+
+from sklearn.datasets import load_iris
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+
+iris = load_iris()
+X = iris.data
+
+X = StandardScaler().fit_transform(X)
+
+pca = PCA(n_components=2)
+result = pca.fit_transform(X)
+
+print("Original Shape:", X.shape)
+print("Reduced Shape:", result.shape)
+print(result[:5])
+
+Q2. Prepare a Scatter Plot for Iris Dataset. Convert categorical values into numeric.
+
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+from sklearn.preprocessing import LabelEncoder
+
+iris = load_iris()
+
+X = iris.data
+y = LabelEncoder().fit_transform(iris.target_names[iris.target])
+
+plt.scatter(X[:, 0], X[:, 2], c=y)
+plt.xlabel("Sepal Length")
+plt.ylabel("Petal Length")
+plt.title("Iris Scatter Plot")
+plt.show()
