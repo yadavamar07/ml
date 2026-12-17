@@ -1,0 +1,52 @@
+Slip 21 – Machine Learning Practical
+
+Q1. Simple Linear Regression – House Price Prediction
+Question: Implement Simple Linear Regression for predicting house prices.
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+
+df = pd.read_csv("house_price.csv")
+
+X = df[["Area"]]
+y = df["Price"]
+
+model = LinearRegression()
+model.fit(X, y)
+
+pred = model.predict([[2000]])
+
+print("Predicted House Price:", pred[0])
+
+plt.scatter(X, y, color="red")
+plt.plot(X, model.predict(X), color="blue")
+plt.xlabel("Area")
+plt.ylabel("Price")
+plt.show()
+
+Q2. Apriori Algorithm – Groceries Dataset
+Question: Find items frequently purchased together using the Apriori algorithm with minimum support = 0.25.
+
+import pandas as pd
+from mlxtend.preprocessing import TransactionEncoder
+from mlxtend.frequent_patterns import apriori, association_rules
+
+df = pd.read_csv("groceries.csv")
+
+transactions = [items.split(",") for items in df["Items"]]
+
+te = TransactionEncoder()
+encoded = te.fit(transactions).transform(transactions)
+
+basket = pd.DataFrame(encoded, columns=te.columns_)
+
+frequent_items = apriori(basket, min_support=0.25, use_colnames=True)
+
+print("Frequent Itemsets:")
+print(frequent_items)
+
+rules = association_rules(frequent_items, metric="confidence", min_threshold=0.5)
+
+print("Association Rules:")
+print(rules[["antecedents", "consequents", "support", "confidence"]])
