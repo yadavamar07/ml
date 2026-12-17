@@ -1,0 +1,57 @@
+Slip 14 – Machine Learning Practical
+
+Q1. CNN – MNIST Handwritten Digit Recognition
+Concept: CNN (Convolutional Neural Network) recognises handwritten digits from images.
+
+import tensorflow as tf
+from tensorflow.keras import layers, models
+
+(X_train, y_train), (X_test, y_test) = tf.keras.datasets.mnist.load_data()
+
+X_train = X_train / 255.0
+X_test = X_test / 255.0
+
+model = models.Sequential([
+    layers.Input(shape=(28, 28, 1)),
+    layers.Conv2D(32, (3, 3), activation='relu'),
+    layers.MaxPooling2D((2, 2)),
+    layers.Flatten(),
+    layers.Dense(64, activation='relu'),
+    layers.Dense(10, activation='softmax')
+])
+
+model.compile(optimizer='adam',
+              loss='sparse_categorical_crossentropy',
+              metrics=['accuracy'])
+
+model.fit(X_train, y_train, epochs=3)
+
+print("Accuracy:", model.evaluate(X_test, y_test)[1])
+
+prediction = model.predict(X_test[:1])
+print("Predicted Digit:", prediction.argmax())
+print("Actual Digit:", y_test[0])
+
+Q2. Find and Remove Null Values
+Concept: Null values are missing values in a dataset. We identify them using isnull() and remove them using dropna().
+
+import pandas as pd
+
+data = {
+    "Name": ["Amit", "Raj", "Priya", "Neha", "John"],
+    "Age": [22, None, 24, 23, None],
+    "Marks": [80, 75, None, 90, 85]
+}
+
+df = pd.DataFrame(data)
+
+print("Original Dataset:")
+print(df)
+
+print("\nNull Values:")
+print(df.isnull().sum())
+
+df = df.dropna()
+
+print("\nDataset After Removing Null Values:")
+print(df)
