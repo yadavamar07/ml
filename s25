@@ -1,0 +1,78 @@
+Slip 25 – Machine Learning Practical
+
+Q1. Create a KNN model on Indian diabetes patient database, predict whether a new patient is diabetic (1) or not (0), and find the optimal value of K.
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score
+
+url = "https://raw.githubusercontent.com/jbrownlee/Datasets/master/pima-indians-diabetes.data.csv"
+
+columns = ["Pregnancies", "Glucose", "BloodPressure",
+           "SkinThickness", "Insulin", "BMI",
+           "DiabetesPedigree", "Age", "Outcome"]
+
+df = pd.read_csv(url, names=columns)
+
+X = df.drop("Outcome", axis=1)
+y = df["Outcome"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+best_k = 1
+best_accuracy = 0
+
+for k in range(1, 16, 2):
+    model = KNeighborsClassifier(n_neighbors=k)
+    model.fit(X_train, y_train)
+    accuracy = accuracy_score(y_test, model.predict(X_test))
+
+    if accuracy > best_accuracy:
+        best_accuracy = accuracy
+        best_k = k
+
+print("Optimal K:", best_k)
+print("Accuracy:", best_accuracy)
+
+model = KNeighborsClassifier(n_neighbors=best_k)
+model.fit(X_train, y_train)
+
+new_patient = scaler.transform([[2, 120, 70, 25, 80, 28, 0.5, 30]])
+prediction = model.predict(new_patient)
+
+print("Diabetes Prediction:", prediction[0])
+
+Q2. Use Apriori algorithm on groceries dataset to find which items are brought together. Minimum support = 0.25.
+import pandas as pd
+from mlxtend.preprocessing import TransactionEncoder
+from mlxtend.frequent_patterns import apriori, association_rules
+
+df = pd.read_csv("groceries.csv")
+
+transactions = [items.split(",") for items in df["Items"]]
+
+te = TransactionEncoder()
+encoded = te.fit(transactions).transform(transactions)
+
+basket = pd.DataFrame(encoded, columns=te.columns_)
+
+frequent_items = apriori(
+    basket, min_support=0.25, use_colnames=True
+)
+
+print("Frequent Itemsets:")
+print(frequent_items)
+
+rules = association_rules(
+    frequent_items, metric="confidence", min_threshold=0.5
+)
+
+print("\nAssociation Rules:")
+print(rules[["antecedents", "consequents", "support", "confidence"]])
