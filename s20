@@ -1,0 +1,58 @@
+Slip 20 – Machine Learning Practical
+
+Q1. Multiple Linear Regression – House Price Prediction
+Question: Create a Multiple Linear Regression model for a house price dataset, divide the dataset into training and testing data, train the model, and predict house prices.
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score
+
+df = pd.read_csv("house_price.csv")
+
+X = df[["Area", "Bedrooms", "Age"]]
+y = df["Price"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+pred = model.predict(X_test)
+
+print("Accuracy:", r2_score(y_test, pred))
+
+new_house = pd.DataFrame([[2000, 3, 5]], columns=X.columns)
+print("Predicted Price:", model.predict(new_house)[0])
+
+Q2. Linear SVM – UniversalBank.csv
+Question: Implement Linear Support Vector Machine using UniversalBank.csv.
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score
+
+df = pd.read_csv("UniversalBank.csv")
+
+X = df.drop(["ID", "ZIP Code", "Personal Loan"], axis=1)
+y = df["Personal Loan"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+model = SVC(kernel="linear")
+model.fit(X_train, y_train)
+
+pred = model.predict(X_test)
+
+print("Accuracy:", accuracy_score(y_test, pred))
+print("Predictions:", pred[:10])
