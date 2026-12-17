@@ -1,0 +1,59 @@
+Slip 11 – Machine Learning Practical
+
+Q1. Polynomial Regression – Boston Housing
+Concept: Polynomial Regression fits a curved relationship between input and output. Here, house rooms are used to predict house price.
+
+import numpy as np
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+
+# Sample data
+X = np.array([[1], [2], [3], [4], [5], [6]])
+y = np.array([100, 150, 220, 310, 420, 550])
+
+# Convert into polynomial features
+poly = PolynomialFeatures(degree=2)
+X_poly = poly.fit_transform(X)
+
+# Train model
+model = LinearRegression()
+model.fit(X_poly, y)
+
+# Predict price
+rooms = np.array([[7]])
+rooms_poly = poly.transform(rooms)
+
+print("Predicted House Price:", model.predict(rooms_poly)[0])
+
+Q2. Decision Tree – Banknote Authentication
+Concept: A Decision Tree classifies banknotes as genuine or forged using measurements extracted from banknote images.
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+
+# Load dataset
+url = "https://archive.ics.uci.edu/ml/machine-learning-databases/00267/data_banknote_authentication.txt"
+
+df = pd.read_csv(url, header=None)
+df.columns = ["Variance", "Skewness", "Curtosis", "Entropy", "Class"]
+
+# Split input and output
+X = df.drop("Class", axis=1)
+y = df["Class"]
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Train Decision Tree
+model = DecisionTreeClassifier()
+model.fit(X_train, y_train)
+
+# Predict
+y_pred = model.predict(X_test)
+
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print("Prediction:", model.predict([[3.6, 8.6, -2.0, -1.1]]))
