@@ -1,0 +1,57 @@
+Slip 23 – Machine Learning Practical
+
+Q1. Implement a Decision Tree classifier using banknote authentication data to classify genuine and forged banknotes.
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+
+url = "https://archive.ics.uci.edu/ml/machine-learning-databases/00267/data_banknote_authentication.txt"
+
+columns = ["Variance", "Skewness", "Curtosis", "Entropy", "Class"]
+df = pd.read_csv(url, names=columns)
+
+X = df.drop("Class", axis=1)
+y = df["Class"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+model = DecisionTreeClassifier()
+model.fit(X_train, y_train)
+
+pred = model.predict(X_test)
+
+print("Accuracy:", accuracy_score(y_test, pred))
+print("Prediction:", model.predict([[3.6, 8.6, -2.1, -0.3]])[0])
+
+Q2. Implement Linear SVM using UniversalBank.csv.
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score
+
+df = pd.read_csv("UniversalBank.csv")
+
+df = df.drop(["ID", "ZIP Code"], axis=1)
+
+X = df.drop("Personal Loan", axis=1)
+y = df["Personal Loan"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+model = SVC(kernel="linear")
+model.fit(X_train, y_train)
+
+pred = model.predict(X_test)
+
+print("Accuracy:", accuracy_score(y_test, pred))
+print("Prediction:", model.predict(scaler.transform(X.iloc[[0]])))
