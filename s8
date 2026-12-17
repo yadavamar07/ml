@@ -1,0 +1,43 @@
+Slip 8 – Machine Learning Practical
+
+Q1. Multinomial Naive Bayes – News Groups
+Question: Write a Python program to categorize given news text into one of the available 20 categories of news groups using Multinomial Naive Bayes.
+
+from sklearn.datasets import fetch_20newsgroups
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+
+data = fetch_20newsgroups(subset='train')
+
+X = CountVectorizer().fit_transform(data.data)
+model = MultinomialNB()
+model.fit(X, data.target)
+
+text = ["Computer graphics and software technology"]
+prediction = model.predict(CountVectorizer().fit(data.data).transform(text))
+
+print("Category:", data.target_names[prediction[0]])
+
+Q2. Decision Tree – Play Tennis
+Question: Write a Python program to implement Decision Tree whether or not to play Tennis.
+
+import pandas as pd
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.preprocessing import LabelEncoder
+
+df = pd.DataFrame({
+    'Weather': ['Sunny','Sunny','Rain','Rain','Overcast','Sunny'],
+    'Play': ['No','No','Yes','Yes','Yes','No']
+})
+
+le = LabelEncoder()
+df['Weather'] = le.fit_transform(df['Weather'])
+df['Play'] = le.fit_transform(df['Play'])
+
+X = df[['Weather']]
+y = df['Play']
+
+model = DecisionTreeClassifier()
+model.fit(X, y)
+
+print("Prediction:", model.predict([[2]]))
