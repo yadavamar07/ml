@@ -1,0 +1,48 @@
+Slip 3 – Machine Learning Practical
+
+Q1. Multiple Linear Regression – House Price
+Question: Write a Python program to implement Multiple Linear Regression for a house price dataset. Divide the dataset into training and testing data.
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+
+df = pd.DataFrame({
+    'Area': [1000,1200,1500,1800,2000,2200],
+    'Bedrooms': [2,2,3,3,4,4],
+    'Age': [10,8,5,4,3,2],
+    'Price': [20,25,32,38,45,50]
+})
+
+X = df[['Area','Bedrooms','Age']]
+y = df['Price']
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+print("Predicted Prices:", model.predict(X_test))
+print("Accuracy:", model.score(X_test, y_test))
+
+Q2. Logistic Regression – Crash Dataset
+Question: Use crash.csv containing passenger age, vehicle speed and survival status. Use Logistic Regression to predict whether passengers survive or not.
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+
+df = pd.read_csv("crash.csv").dropna()
+
+X = df[['Age','Speed']]
+y = df['Survived']
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42)
+
+model = LogisticRegression()
+model.fit(X_train, y_train)
+
+print("Prediction:", model.predict(X_test))
+print("Accuracy:", model.score(X_test, y_test))
