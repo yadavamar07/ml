@@ -1,0 +1,46 @@
+Slip 5 – Machine Learning Practical
+Q1. Multiple Linear Regression – Fuel Consumption
+Question: Write a Python program to implement Multiple Linear Regression for Fuel Consumption dataset.
+
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+
+df = pd.DataFrame({
+    'Engine': [1000,1200,1500,1800,2000,2200],
+    'Weight': [800,900,1100,1300,1500,1600],
+    'Horsepower': [60,70,90,110,130,150],
+    'Fuel': [5,6,7,8,10,11]
+})
+
+X = df[['Engine','Weight','Horsepower']]
+y = df['Fuel']
+
+model = LinearRegression()
+model.fit(X, y)
+
+print("Predicted Fuel:", model.predict([[1600,1200,100]]))
+print("Accuracy:", model.score(X, y))
+
+Q2. K-Nearest Neighbors (KNN) – Iris Dataset
+Question: Write a Python program to implement K-nearest Neighbors ML algorithm to build prediction model (Use Iris Dataset).
+
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.preprocessing import StandardScaler
+
+iris = load_iris()
+X, y = iris.data, iris.target
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42)
+
+sc = StandardScaler()
+X_train = sc.fit_transform(X_train)
+X_test = sc.transform(X_test)
+
+model = KNeighborsClassifier(n_neighbors=3)
+model.fit(X_train, y_train)
+
+print("Prediction:", model.predict(X_test))
+print("Accuracy:", model.score(X_test, y_test))
