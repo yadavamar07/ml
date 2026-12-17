@@ -1,0 +1,80 @@
+Slip 27 – Machine Learning Practical
+
+Q1. Categorize news text into 20 categories using Multinomial Naive Bayes.
+from sklearn.datasets import fetch_20newsgroups
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+
+data = fetch_20newsgroups(
+    subset="all",
+    remove=("headers", "footers", "quotes")
+)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    data.data, data.target, test_size=0.2, random_state=42
+)
+
+vectorizer = CountVectorizer()
+X_train = vectorizer.fit_transform(X_train)
+X_test = vectorizer.transform(X_test)
+
+model = MultinomialNB()
+model.fit(X_train, y_train)
+
+pred = model.predict(X_test)
+
+print("Accuracy:", accuracy_score(y_test, pred))
+
+news = ["Computer graphics and software technology"]
+news_vector = vectorizer.transform(news)
+
+result = model.predict(news_vector)
+
+print("News Category:", data.target_names[result[0]])
+
+Q2. Classify Iris flowers using SVM, predict flower type from measurements and find accuracy of all SVM kernels.
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score
+
+iris = load_iris()
+
+X = iris.data
+y = iris.target
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+kernels = ["linear", "rbf", "poly", "sigmoid"]
+
+best_model = None
+best_accuracy = 0
+
+for kernel in kernels:
+    model = SVC(kernel=kernel)
+    model.fit(X_train, y_train)
+
+    pred = model.predict(X_test)
+    accuracy = accuracy_score(y_test, pred)
+
+    print(kernel, "Accuracy:", accuracy)
+
+    if accuracy > best_accuracy:
+        best_accuracy = accuracy
+        best_model = model
+
+new_flower = scaler.transform([[5.1, 3.5, 1.4, 0.2]])
+
+prediction = best_model.predict(new_flower)
+
+print("Best Kernel Accuracy:", best_accuracy)
+print("Flower Name:", iris.target_names[prediction[0]])
