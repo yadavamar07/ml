@@ -9,26 +9,21 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import accuracy_score
 
-# Load dataset
 iris = load_iris()
 X = iris.data
 y = iris.target
 
-# Split data
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42
 )
 
-# Scale data
 sc = StandardScaler()
 X_train = sc.fit_transform(X_train)
 X_test = sc.transform(X_test)
 
-# Train KNN model
 model = KNeighborsClassifier(n_neighbors=3)
 model.fit(X_train, y_train)
 
-# Prediction
 y_pred = model.predict(X_test)
 
 print("Accuracy:", accuracy_score(y_test, y_pred))
@@ -45,18 +40,15 @@ from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import PolynomialFeatures
 from sklearn.metrics import r2_score
 
-# Load dataset
 df = pd.read_csv("Salary_positions.csv")
 
 X = df[["Level"]]
 y = df["Salary"]
 
-# Simple Linear Regression
 simple = LinearRegression()
 simple.fit(X, y)
 p1 = simple.predict(X)
 
-# Polynomial Regression
 poly = PolynomialFeatures(degree=2)
 X_poly = poly.fit_transform(X)
 
@@ -64,11 +56,9 @@ model = LinearRegression()
 model.fit(X_poly, y)
 p2 = model.predict(X_poly)
 
-# Compare accuracy
 print("Simple Regression:", r2_score(y, p1))
 print("Polynomial Regression:", r2_score(y, p2))
 
-# Predict salaries for level 11 and 12
 levels = pd.DataFrame({"Level": [11, 12]})
 
 print("Simple Prediction:", simple.predict(levels))
